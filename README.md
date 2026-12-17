@@ -22,20 +22,18 @@ The workflow uses college PDF documents as its knowledge source. A student can a
 
 ## Architecture
 
-```mermaid
-flowchart LR
+flowchart TD
     A[Manual Trigger] --> B[Search Google Drive PDFs]
-    B --> C[Download PDF]
+    B --> C[Download PDFs]
     C --> D[PDF Data Loader]
-    D --> E[Token Splitter<br/>150-token overlap]
+    D --> E[Token Splitter]
     E --> F[Gemini Embeddings]
-    F --> G[Simple Vector Store<br/>college_pdfs]
+    F --> G[Simple Vector Store]
 
     H[Chat Trigger] --> I[AI Agent]
     J[Gemini Chat Model] --> I
-    K[Simple Memory<br/>6-message window] --> I
-    G -. retrieval tool .-> I
-```
+    K[Simple Memory] --> I
+    G -. Retrieval Tool .-> I
 
 ## Tools used
 
